@@ -45,12 +45,13 @@ async function getBankRows(settings, rules, since) {
   const rows = [];
   for (const account of accounts) {
     if (!account?.id) continue;
-    let pages = 1;
-    for (let page = 1; page <= pages; page++) {
-      const query = new URLSearchParams({ accountId: account.id, from: since, page: String(page), pageSize: '200' });
-      const pageData = await pluggy(`/transactions?${query}`, auth);
-      pages = Math.max(1, Number(pageData.totalPages) || 1);
-      requireValue(pages <= 40 && Array.isArray(pageData.results), 'A consulta retornou um volume acima do limite ou dados inválidos.', 502);
+        let next = `?${new URLSearchParams({ accountId: account.id, dateFrom: since })}`;
+    for (let page = 1; next; page++) {
+      requireValue(page <= 40, 'A consulta retornou um volume acima do limite ou dados inválidos.', 502);
+      const pageData = await pluggy(`/v2/transactions${next}`, auth);
+      requireValue(Array.isArray(pageData.results), 'A consulta retornou um volume acima do limite ou dados inválidos.', 502);
+      next = typeof pageData.next === 'string' && pageData.next.startsWith('?') ? pageData.next : null;
+
       for (const entry of pageData.results) {
         const date = typeof entry.date === 'string' ? entry.date.slice(0, 10) : '';
         const amount = Number(entry.amount) * (account.type === 'CREDIT' ? -1 : 1);
