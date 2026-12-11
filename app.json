@@ -1,0 +1,24 @@
+{
+  "expo": {
+    "name": "Sem Aperto",
+    "slug": "sem-aperto",
+    "scheme": "semaperto",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "automatic",
+    "web": {
+      "bundler": "metro",
+      "output": "single"
+    },
+    "ios": {
+      "bundleIdentifier": "app.semaperto"
+    },
+    "android": {
+      "package": "app.semaperto"
+    },
+    "icon": "./assets/logo-sem-aperto.png",
+    "plugins": [
+      "expo-secure-store"
+    ]
+  }
+}

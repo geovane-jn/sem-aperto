@@ -1,0 +1,14 @@
+.git
+.agents
+.aws
+.codex
+.data
+.env*
+.expo
+.web-build-*
+dist
+dist-production
+generated_images
+node_modules
+scratch
+library-files

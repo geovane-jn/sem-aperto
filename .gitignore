@@ -1,0 +1,11 @@
+node_modules/
+.expo/
+dist/
+dist-production/
+.web-build-*/
+.data/
+.env
+.env.*
+!.env.example
+scratch/
+generated_images/

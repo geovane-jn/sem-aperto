@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: sem-aperto
+    runtime: docker
+    plan: free
+    branch: main
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
+    autoDeployTrigger: checksPass
+    envVars:
+      - key: PORT
+        value: "7860"
+      - key: RUN_MIGRATIONS
+        value: "1"
+      - key: DATABASE_URL
+        sync: false
+      - key: ALLOWED_EMAILS
+        sync: false
